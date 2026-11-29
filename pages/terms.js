@@ -8,7 +8,7 @@ export default function Terms() {
           <div className="sheet">
             <span className="kicker">カナタニ · LEGAL</span>
             <h1 className="big">Terms &amp; Conditions</h1>
-            <p className="updated">Last updated: 15 July 2026</p>
+            <p className="updated">Last updated: 29 November 2026</p>
 
             <h2>About us</h2>
             <p>Kanatani Toys is run by Penny Macleod, trading from Open Market, Unit 7, Marshalls Row, Brighton and Hove, BN1 4JU ("we", "us", "our"). Contact us at <a href="mailto:kanatanitoys@gmail.com">kanatanitoys@gmail.com</a>.</p>
@@ -25,12 +25,22 @@ export default function Terms() {
             <h2>Delivery</h2>
             <p>We aim to dispatch orders promptly, but delivery times may vary depending on the item and courier. Delivery costs and estimated timeframes are shown at checkout.</p>
 
-            <h2>Returns and cancellations</h2>
-            <p>If you're a consumer buying online, you have the right to cancel your order within 14 days of receiving it, under the Consumer Contracts Regulations 2013, without giving a reason. To cancel, contact us at <a href="mailto:kanatanitoys@gmail.com">kanatanitoys@gmail.com</a>. You'll need to return the item at your own cost, in the condition you received it, and we'll refund you within 14 days of receiving it back.</p>
-            <p>This right doesn't apply to items that are personalised, made to order, or which you've opened in a way that means they can no longer be resold as new (we'll make this clear at the time if it applies).</p>
+            <h2 id="returns">Returns policy</h2>
+            <p>At Kanatani Toys we support lots of independent artists. When you buy their work, that money goes to them, so we can't offer cash refunds on items bought in the shop that are simply unwanted. Instead, we're happy to give you store credit.</p>
+
+            <h3>Bought in the shop</h3>
+            <p>Bring back unwanted items within 14 days with your receipt, and we'll give you store credit to spend on anything in the shop. Items need to be in the condition you bought them, with their bags, headers and packaging.</p>
+
+            <h3>Bought on our website</h3>
+            <p>If you're a consumer buying online, you can cancel your order within 14 days of receiving it, without giving a reason, under the Consumer Contracts Regulations 2013, and get a full refund to your original payment method. Please contact us at <a href="mailto:kanatanitoys@gmail.com">kanatanitoys@gmail.com</a> first, then post the item back in the condition you received it. Return postage is paid by you. We'll refund you within 14 days of receiving it back, including the standard postage you paid. If an item comes back used or damaged beyond what you'd need to look it over, we may reduce the refund.</p>
+            <p>This right doesn't apply to items that are personalised or made to order (we'll make this clear at the time if it applies).</p>
+
+            <h3>Secondhand toys</h3>
+            <p>Our own toys are secondhand, handpicked in Japan, so they may show signs of age and wear. This isn't counted as a fault.</p>
 
             <h2>Faulty or damaged items</h2>
-            <p>If an item arrives faulty, damaged or not as described, you're entitled to a repair, replacement or refund under the Consumer Rights Act 2015. Contact us at <a href="mailto:kanatanitoys@gmail.com">kanatanitoys@gmail.com</a> with details and photos where possible, and we'll sort it out.</p>
+            <p>If an item arrives faulty, damaged or not as described, or develops a fault, wherever you bought it, you're entitled to a repair, replacement or refund under the Consumer Rights Act 2015. Contact us at <a href="mailto:kanatanitoys@gmail.com">kanatanitoys@gmail.com</a> with details and photos where possible, and we'll put it right. This doesn't affect your statutory rights.</p>
+            <p>Thank you for supporting independent artists! ありがとう！</p>
 
             <h2>Our liability</h2>
             <p>We're not liable for any loss that wasn't reasonably foreseeable at the time you ordered, or for indirect losses. Nothing in these terms affects your statutory rights as a consumer.</p>

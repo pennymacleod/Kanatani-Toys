@@ -244,6 +244,7 @@ export default function Layout({
                 <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>
               ))}
               <Link href="/privacy">{t('Privacy', 'プライバシー')}</Link>
+              <Link href="/terms#returns">{t('Returns', '返品')}</Link>
               <Link href="/terms">{t('Terms', '利用規約')}</Link>
             </span>
           </div>
