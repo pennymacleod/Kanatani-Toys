@@ -3,6 +3,7 @@
 // sent anywhere else), fill in the details, and it goes straight into Square.
 import { useEffect, useRef, useState } from 'react';
 import Layout from '../components/Layout';
+import WaitingStock from '../components/WaitingStock';
 import { TILL_BUTTONS } from '../lib/tillArtists';
 import { STOCK_LISTS } from '../lib/stockLists';
 import { SHIRTS, TSHIRT_SIZES } from '../lib/tshirts';
@@ -418,6 +419,8 @@ export default function AddStock() {
                 </button>
               </form>
             )}
+
+            {unlocked && <WaitingStock pass={pass} />}
 
             {unlocked && RESTOCK.length > 0 && new Date().toISOString().slice(0, 10) <= RESTOCK_UNTIL && (
               <div className="as-till">
