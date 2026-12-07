@@ -37,6 +37,8 @@ export default function KanataniTV() {
 
   const show = shows[current] || null;
   const vid = show ? youtubeId(show.youtube) : null;
+  // Upright YouTube Shorts sit in the middle of the wide screen with the sunburst either side
+  const isShort = !!show && (show.short || /\/shorts\//.test(show.youtube));
   const weekNo = show ? shows.length - current : 0;
 
   const flip = () => {
@@ -77,7 +79,7 @@ export default function KanataniTV() {
             <img className="tv-pinky" src="/nl/pink.png" alt="" />
             <div className="tvset">
               <div className="bezel">
-                <div className="screen">
+                <div className={`screen${on && vid && isShort ? ' is-short' : ''}`}>
                   {on && vid ? (
                     <iframe
                       src={`https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
