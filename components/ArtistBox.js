@@ -28,7 +28,10 @@ function bannerLines(artist) {
   return [...out.slice(0, 2), out.slice(2).join(' ')];
 }
 
-export default function ArtistBox({ artist, soon = false }) {
+export default function ArtistBox({ artist, soon: soonProp = false }) {
+  // `arriving: true` (lib/artists.js): in the main grid but stock not here yet,
+  // so the card says Coming soon (Penny, 8 Dec 2026).
+  const soon = soonProp || !!artist.arriving;
   const lines = bannerLines(artist);
   const { lang, t } = useLang();
   const coming = lang === 'ja' ? COMING_JA : COMING;

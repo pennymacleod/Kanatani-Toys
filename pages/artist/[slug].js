@@ -120,7 +120,7 @@ export default function ArtistPage({ slug }) {
               <div className="mbtns">
                 {a.instagram && <a className="btn" href={a.instagram} target="_blank" rel="noopener noreferrer" style={{ background: '#fff', color: '#141018' }}>Instagram · {a.handle}</a>}
                 {a.website && <a className="btn" href={a.website} target="_blank" rel="noopener noreferrer" style={{ background: 'var(--sky)', color: '#141018' }}>{t('Website ↗', 'ウェブサイト ↗')}</a>}
-                <a className="btn" href="#work" style={{ background: 'var(--pink)', color: '#fff' }}>{a.comingSoon ? t('See what\u2019s coming ↓', '入荷予定の作品を見る ↓') : t('See what\u2019s in the shop ↓', 'お店にある作品を見る ↓')}</a>
+                <a className="btn" href="#work" style={{ background: 'var(--pink)', color: '#fff' }}>{(a.comingSoon || a.arriving) ? t('See what\u2019s coming ↓', '入荷予定の作品を見る ↓') : t('See what\u2019s in the shop ↓', 'お店にある作品を見る ↓')}</a>
               </div>
             </div>
             <div className="mpanel">
@@ -129,14 +129,14 @@ export default function ArtistPage({ slug }) {
           </div>
 
           <div className="workh" id="work">
-            <span className="plaque"><span className="mid" style={{ fontSize: 'clamp(26px,4vw,40px)', color: 'var(--sky)' }}>{a.comingSoon ? t('Coming soon to the shop', '近日入荷') : t('In the shop now', '店頭にあります')}</span></span>
+            <span className="plaque"><span className="mid" style={{ fontSize: 'clamp(26px,4vw,40px)', color: 'var(--sky)' }}>{(a.comingSoon || a.arriving) ? t('Coming soon to the shop', '近日入荷') : t('In the shop now', '店頭にあります')}</span></span>
           </div>
 
           {(
             <>
               {shown > 0 && <p className="wintro">{t('Tap a photo to see it bigger.', '写真をタップすると大きく見られます。')}</p>}
               {shown === 0 && (
-                <p className="wintro">{a.comingSoon
+                <p className="wintro">{(a.comingSoon || a.arriving)
                   ? t(`${a.name}'s work is on its way to the shop. Follow them on Instagram to see it first.`, `${a.name}の作品は入荷準備中です。Instagramでいち早くチェックしてください。`)
                   : t(`${a.name}'s work is in our cabinets and on the shelves. Pop in to see it, or follow them on Instagram.`, `${a.name}の作品は店内のケースや棚に並んでいます。ぜひお店で見てください。Instagramもチェック！`)}</p>
               )}
@@ -158,7 +158,7 @@ export default function ArtistPage({ slug }) {
                       return (
                         <div className="wbottom">
                           <span className="wprice">{soldOut ? t('SOLD OUT', '売り切れ')
-                            : a.comingSoon ? t('Coming soon', '近日入荷')
+                            : (a.comingSoon || a.arriving) ? t('Coming soon', '近日入荷')
                             : w.shop ? t('Online & in the shop', 'オンライン・店頭で販売中')
                             : t('In the shop', '店頭にあります')}</span>
                           {w.shop && !soldOut
