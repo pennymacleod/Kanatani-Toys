@@ -13,6 +13,7 @@ const SQUARE_BASE = process.env.SQUARE_ENVIRONMENT === 'sandbox'
 const SQUARE_VERSION = '2025-01-23';
 
 import { postageFor } from '../../lib/postage';
+import { onPostingBreak, POST_AFTER } from '../../lib/holiday';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -73,7 +74,7 @@ export default async function handler(req, res) {
         checkout_options: {
           redirect_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/order-complete`,
           ask_for_shipping_address: true,
-          ...(postage != null && postage > 0 ? { shipping_fee: { name: 'UK postage (Royal Mail Tracked 48)', charge: { amount: postage, currency: 'GBP' } } } : {}),
+          ...(postage != null && postage > 0 ? { shipping_fee: { name: onPostingBreak() ? `UK postage (Tracked 48), posted after ${POST_AFTER}` : 'UK postage (Royal Mail Tracked 48)', charge: { amount: postage, currency: 'GBP' } } } : {}),
         },
       }),
     });

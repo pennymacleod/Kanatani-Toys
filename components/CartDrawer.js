@@ -3,12 +3,14 @@ import { useCart, fmt } from '../lib/cart';
 import MiniBadgePress from './MiniBadgePress';
 import { isPaused } from '../lib/hidden';
 import { postageFor } from '../lib/postage';
+import { usePostingBreak, POST_AFTER } from '../lib/holiday';
 
 export default function CartDrawer() {
   const { cart, open, setOpen, changeQty, remove } = useCart();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [ukOk, setUkOk] = useState(false);
+  const postingBreak = usePostingBreak();
 
   const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const postage = postageFor(subtotal);
@@ -93,6 +95,9 @@ export default function CartDrawer() {
           <div className="nl-drawer-foot">
             {/* Mini badge press: adds the £1 Square "Mystery Badge" (shown while Badge Press is switched on). */}
             {!isPaused('/badge-press') && <MiniBadgePress />}
+            {postingBreak && (
+              <div className="nl-hol"><b>We're away in Japan.</b> You can order now and we'll post it after <b>{POST_AFTER}</b>. Thank you for waiting!</div>
+            )}
             <div className="nl-uk">
               <p><b>🇬🇧 We post to UK addresses only at the moment.</b> We're working on posting to other countries. In the meantime, if you're outside the UK, email us at <a href="mailto:kanatanitoys@gmail.com">kanatanitoys@gmail.com</a> and we'll see what we can do.</p>
               <label><input type="checkbox" checked={ukOk} onChange={e => { setUkOk(e.target.checked); setError(''); }} /> My delivery address is in the UK</label>

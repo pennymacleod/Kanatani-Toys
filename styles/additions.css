@@ -635,3 +635,7 @@ header.night:has(.navddmenu){z-index:30}
 .addstock .as-wait input, .addstock .as-wait select { display: block; width: 100%; font: inherit; padding: 6px 8px; border: 2px solid var(--ink); border-radius: 10px; margin-top: 2px; }
 .addstock .as-wait-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .addstock .as-wait .as-ktvar { margin-top: 8px; }
+
+/* Posting break message (lib/holiday.js) */
+.posthol{background:var(--tardis);color:#fff;text-align:center;font-weight:800;font-size:17px;line-height:1.4;padding:12px 18px}
+.nl-hol{background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:15px;line-height:1.4}
