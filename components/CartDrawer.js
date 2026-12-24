@@ -96,7 +96,7 @@ export default function CartDrawer() {
             {/* Mini badge press: adds the £1 Square "Mystery Badge" (shown while Badge Press is switched on). */}
             {!isPaused('/badge-press') && <MiniBadgePress />}
             {postingBreak && (
-              <div className="nl-hol"><b>We're away in Japan.</b> You can order now and we'll post it after <b>{POST_AFTER}</b>. Thank you for waiting!</div>
+              <div className="nl-hol"><b>All orders will be shipped after {POST_AFTER}</b>, once we're back from Japan. Thank you for waiting! 🇯🇵</div>
             )}
             <div className="nl-uk">
               <p><b>🇬🇧 We post to UK addresses only at the moment.</b> We're working on posting to other countries. In the meantime, if you're outside the UK, email us at <a href="mailto:kanatanitoys@gmail.com">kanatanitoys@gmail.com</a> and we'll see what we can do.</p>

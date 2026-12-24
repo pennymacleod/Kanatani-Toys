@@ -184,7 +184,7 @@ export default function Layout({
       <div className={page ? `pg-${page}` : undefined}>
         {postingBreak && (
           <div className="posthol" role="status">
-            {t(`We're off toy hunting in Japan! You can still order, and we'll post it after ${POST_AFTER}.`, `日本へ買い付けに行っています！ご注文は受付中です。発送は${POST_AFTER_JA}以降になります。`)}
+            {t(`All orders will be shipped after ${POST_AFTER}, once we're back from Japan. Thank you for waiting! 🇯🇵`, `日本への買い付けのため、すべてのご注文の発送は${POST_AFTER_JA}より後になります。お待ちいただきありがとうございます！🇯🇵`)}
           </div>
         )}
         <div className="scallop" />
